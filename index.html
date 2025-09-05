@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Suite Pro</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+        /* --- Modern Dark Theme Design --- */
+        :root {
+            --bg-color: #121212;
+            --card-color: #1e1e1e;
+            --primary-accent: #00aaff;
+            --secondary-accent: #00e5ff;
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0a0;
+            --border-color: #333333;
+            --success-color: #00d1b2;
+            --shadow-color: rgba(0, 170, 255, 0.1);
+            --input-bg: #2a2a2a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 750px;
+            background: var(--card-color);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px var(--shadow-color);
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 25px;
+            }
+        }
+
+        .tool-section h1,
+        .tool-section h2 {
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--primary-accent);
+            letter-spacing: 1px;
+        }
+
+        .tool-section p.description {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+
+        textarea,
+        select {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background-color: var(--input-bg);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 15px var(--shadow-color);
+        }
+
+        textarea {
+            resize: vertical;
+            height: 160px;
+            margin-bottom: 20px;
+        }
+
+        .controls {
+            margin-bottom: 25px;
+        }
+
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        button,
+        .file-browse-button {
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-align: center;
+        }
+
+        button:disabled {
+            background: #555 !important;
+            border-color: #555 !important;
+            color: #888 !important;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        button:hover:not(:disabled),
+        .file-browse-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        #speak-button {
+            background: linear-gradient(45deg, var(--primary-accent), var(--secondary-accent));
+            color: var(--bg-color);
+            border: none;
+        }
+
+        #download-wav-button {
+            background: transparent;
+            border: 2px solid var(--primary-accent);
+            color: var(--primary-accent);
+        }
+
+        #download-wav-button:hover:not(:disabled) {
+            background: var(--primary-accent);
+            color: var(--bg-color);
+        }
+
+        /* --- NEW FILE DROP AREA STYLES --- */
+        .file-drop-area {
+            background-color: var(--input-bg);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            border: 2px solid var(--border-color);
+            transition: all 0.3s ease;
+            margin-bottom: 25px;
+        }
+
+        .file-drop-area.dragover {
+            border-color: var(--primary-accent);
+            background-color: #333;
+        }
+
+        .file-drop-icon {
+            margin-bottom: 15px;
+            color: var(--text-secondary);
+        }
+
+        p.file-drop-main-text {
+            color: var(--text-primary);
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        p.file-drop-sub-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        #wav-file-input {
+            display: none;
+        }
+
+        .file-browse-button {
+            background-color: #3a3a3a;
+            color: var(--text-primary);
+            display: inline-block;
+            padding: 10px 20px;
+        }
+
+        #file-name {
+            color: var(--text-secondary);
+            margin-top: 20px;
+            font-style: italic;
+            font-size: 0.9rem;
+            min-height: 20px;
+        }
+
+        #convert-button {
+            width: 100%;
+            background: linear-gradient(45deg, var(--success-color), #00b498);
+            border: none;
+        }
+
+        .status-area {
+            margin-top: 20px;
+            min-height: 24px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        #tts-status {
+            color: var(--secondary-accent);
+        }
+
+        #converter-status {
+            color: var(--success-color);
+        }
+
+        #download-link-area a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 30px;
+            background: linear-gradient(45deg, var(--success-color), #00b498);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        #download-link-area a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid var(--border-color);
+            margin: 50px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <!-- Tool 1: Text to Speech Generator -->
+        <div class="tool-section">
+            <h1>Text-to-Speech Generator</h1>
+            <p class="description">Bring your text to life. Listen directly or download a WAV file.</p>
+            <textarea id="text-input" placeholder="Type or paste your text here..."></textarea>
+            <div class="controls">
+                <select id="voice-select" title="Select Voice"></select>
+            </div>
+            <div class="buttons-grid">
+                <button id="speak-button">Speak</button>
+                <button id="download-wav-button">Download .wav</button>
+            </div>
+            <div class="status-area" id="tts-status"></div>
+        </div>
+
+        <hr>
+
+        <!-- Tool 2: WAV to MP3 Converter -->
+        <div class="tool-section">
+            <h2>WAV to MP3 Converter</h2>
+            <p class="description">Effortlessly convert your WAV audio files to high-quality MP3.</p>
+
+            <!-- REDESIGNED FILE UPLOAD AREA -->
+            <div id="file-drop-area" class="file-drop-area">
+                <div class="file-drop-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                </div>
+                <p class="file-drop-main-text">Drag & drop your .wav file here</p>
+                <p class="file-drop-sub-text">or</p>
+                <label for="wav-file-input" class="file-browse-button">Browse Files</label>
+                <input type="file" id="wav-file-input" accept=".wav,audio/wav,audio/x-wav">
+                <div id="file-name">No file selected</div>
+            </div>
+
+            <button id="convert-button" disabled>Convert to MP3</button>
+            <div class="status-area" id="converter-status"></div>
+            <div class="status-area" id="download-link-area"></div>
+        </div>
+    </div>
+
+    <!-- LameJS MP3 Encoder Library from a CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.0/lame.min.js"></script>
+
+    <script>
+        // --- ALL JAVASCRIPT FUNCTIONALITY IS UNCHANGED ---
+
+        // --- PART 1: TEXT-TO-SPEECH SCRIPT ---
+        const textInput = document.getElementById('text-input');
+        const voiceSelect = document.getElementById('voice-select');
+        const speakButton = document.getElementById('speak-button');
+        const downloadWavButton = document.getElementById('download-wav-button');
+        const ttsStatus = document.getElementById('tts-status');
+        const speechSynthesis = window.speechSynthesis;
+        let voices = [];
+
+        function populateVoiceList() {
+            voices = speechSynthesis.getVoices();
+            voiceSelect.innerHTML = '';
+            voices.forEach(voice => {
+                const option = document.createElement('option');
+                option.textContent = `${voice.name} (${voice.lang})`;
+                if (voice.default) option.selected = true;
+                option.setAttribute('data-name', voice.name);
+                voiceSelect.appendChild(option);
+            });
+        }
+
+        populateVoiceList();
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = populateVoiceList;
+        }
+
+        speakButton.addEventListener('click', () => {
+            if (speechSynthesis.speaking) speechSynthesis.cancel();
+            if (textInput.value.trim()) {
+                const utterance = new SpeechSynthesisUtterance(textInput.value);
+                const selectedVoiceName = voiceSelect.selectedOptions[0].getAttribute('data-name');
+                utterance.voice = voices.find(voice => voice.name === selectedVoiceName);
+                utterance.onstart = () => { speakButton.disabled = true; downloadWavButton.disabled = true; };
+                utterance.onend = () => { speakButton.disabled = false; downloadWavButton.disabled = false; };
+                speechSynthesis.speak(utterance);
+            }
+        });
+
+        downloadWavButton.addEventListener('click', () => {
+            const text = textInput.value.trim();
+            if (!text) {
+                alert('Please enter some text first.');
+                return;
+            }
+            ttsStatus.textContent = "Processing... Please wait.";
+            speakButton.disabled = true;
+            downloadWavButton.disabled = true;
+            try {
+                const utterance = new SpeechSynthesisUtterance(text);
+                const selectedVoiceName = voiceSelect.selectedOptions[0].getAttribute('data-name');
+                utterance.voice = voices.find(voice => voice.name === selectedVoiceName);
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const destination = audioContext.createMediaStreamDestination();
+                const mediaRecorder = new MediaRecorder(destination.stream);
+                const chunks = [];
+                mediaRecorder.ondataavailable = e => chunks.push(e.data);
+                mediaRecorder.onstop = async () => {
+                    const blob = new Blob(chunks, { type: 'audio/webm' });
+                    if (blob.size === 0) {
+                        throw new Error("Recording failed, blob is empty. Browser may not support this feature.");
+                    }
+                    const arrayBuffer = await blob.arrayBuffer();
+                    const audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
+                    const wavBlob = encodeWAV(audioBuffer);
+                    const url = URL.createObjectURL(wavBlob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'speech.wav';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                    ttsStatus.textContent = "Download complete!";
+                    setTimeout(() => ttsStatus.textContent = "", 3000);
+                    speakButton.disabled = false;
+                    downloadWavButton.disabled = false;
+                };
+                const audio = new Audio();
+                const mediaElementSource = audioContext.createMediaElementSource(audio);
+                mediaElementSource.connect(destination);
+                utterance.onend = () => {
+                    setTimeout(() => mediaRecorder.stop(), 500);
+                };
+                mediaRecorder.start();
+                speechSynthesis.speak(utterance);
+            } catch (error) {
+                console.error("TTS to WAV Error:", error);
+                ttsStatus.textContent = "Error: This browser doesn't support audio capture.";
+                alert("Sorry, your browser's security policy prevents capturing the speech audio. This is a common web platform limitation.");
+                speakButton.disabled = false;
+                downloadWavButton.disabled = false;
+            }
+        });
+
+        function encodeWAV(audioBuffer) {
+            const numOfChan = audioBuffer.numberOfChannels, length = audioBuffer.length * numOfChan * 2 + 44, buffer = new ArrayBuffer(length), view = new DataView(buffer), channels = [];
+            let i, sample, offset = 0, pos = 0;
+            setUint32(0x46464952); setUint32(length - 8); setUint32(0x45564157); setUint32(0x20746d66); setUint32(16); setUint16(1); setUint16(numOfChan); setUint32(audioBuffer.sampleRate); setUint32(audioBuffer.sampleRate * 2 * numOfChan); setUint16(numOfChan * 2); setUint16(16); setUint32(0x61746164); setUint32(length - pos - 4);
+            for (i = 0; i < audioBuffer.numberOfChannels; i++) channels.push(audioBuffer.getChannelData(i));
+            while (pos < length) {
+                for (i = 0; i < numOfChan; i++) {
+                    sample = Math.max(-1, Math.min(1, channels[i][offset]));
+                    sample = (0.5 + sample < 0 ? sample * 32768 : sample * 32767) | 0;
+                    view.setInt16(pos, sample, true); pos += 2;
+                }
+                offset++;
+            }
+            return new Blob([view], { type: "audio/wav" });
+            function setUint16(data) { view.setUint16(pos, data, true); pos += 2; }
+            function setUint32(data) { view.setUint32(pos, data, true); pos += 4; }
+        }
+
+        // --- PART 2: WAV to MP3 CONVERTER SCRIPT ---
+        const fileInput = document.getElementById('wav-file-input');
+        const fileDropArea = document.getElementById('file-drop-area');
+        const fileNameDiv = document.getElementById('file-name');
+        const convertButton = document.getElementById('convert-button');
+        const converterStatus = document.getElementById('converter-status');
+        const downloadLinkArea = document.getElementById('download-link-area');
+        let wavFile = null;
+
+        fileInput.addEventListener('change', (e) => handleFile(e.target.files[0]));
+
+        // Drag and Drop listeners
+        fileDropArea.addEventListener('click', () => fileInput.click());
+        fileDropArea.addEventListener('dragover', (e) => { e.preventDefault(); fileDropArea.classList.add('dragover'); });
+        fileDropArea.addEventListener('dragleave', () => fileDropArea.classList.remove('dragover'));
+        fileDropArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileDropArea.classList.remove('dragover');
+            if (e.dataTransfer.files.length > 0) handleFile(e.dataTransfer.files[0]);
+        });
+
+        function handleFile(file) {
+            if (file && (file.type === 'audio/wav' || file.type === 'audio/x-wav')) {
+                wavFile = file;
+                fileNameDiv.textContent = file.name;
+                convertButton.disabled = false;
+                downloadLinkArea.innerHTML = '';
+                converterStatus.textContent = '';
+            } else {
+                wavFile = null;
+                fileNameDiv.textContent = 'Invalid file. Please select a .wav file.';
+                convertButton.disabled = true;
+            }
+        }
+
+        convertButton.addEventListener('click', async () => {
+            if (!wavFile) return;
+            convertButton.disabled = true;
+            downloadLinkArea.innerHTML = '';
+            converterStatus.textContent = 'Reading and decoding file...';
+            try {
+                const arrayBuffer = await wavFile.arrayBuffer();
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
+                converterStatus.textContent = 'Encoding to MP3... (this may take a moment)';
+                setTimeout(() => {
+                    const mp3Blob = convertAudioBufferToMp3(audioBuffer);
+                    converterStatus.textContent = 'Conversion Successful!';
+                    const downloadUrl = URL.createObjectURL(mp3Blob);
+                    const originalName = wavFile.name.replace(/\.wav$/i, '');
+                    const a = document.createElement('a');
+                    a.href = downloadUrl;
+                    a.download = `${originalName}.mp3`;
+                    a.textContent = 'Download MP3 File';
+                    downloadLinkArea.appendChild(a);
+                    convertButton.disabled = false;
+                }, 50);
+            } catch (error) {
+                console.error('Conversion Error:', error);
+                converterStatus.textContent = 'Error: Could not process the WAV file.';
+                convertButton.disabled = false;
+            }
+        });
+
+        function convertAudioBufferToMp3(audioBuffer) {
+            const mp3encoder = new lamejs.Mp3Encoder(1, audioBuffer.sampleRate, 128);
+            const samples = audioBuffer.getChannelData(0);
+            const sampleBlockSize = 1152;
+            const mp3Data = [];
+            for (let i = 0; i < samples.length; i += sampleBlockSize) {
+                const sampleChunk = samples.subarray(i, i + sampleBlockSize);
+                const mp3buf = mp3encoder.encodeBuffer(this.convertFloatTo16Bit(sampleChunk));
+                if (mp3buf.length > 0) mp3Data.push(mp3buf);
+            }
+            const flushed = mp3encoder.flush();
+            if (flushed.length > 0) mp3Data.push(flushed);
+            return new Blob(mp3Data, { type: 'audio/mp3' });
+        }
+
+        function convertFloatTo16Bit(float32Array) {
+            const l = float32Array.length;
+            const int16Array = new Int16Array(l);
+            for (let i = 0; i < l; i++) {
+                int16Array[i] = float32Array[i] * 32767;
+            }
+            return int16Array;
+        }
+
+    </script>
+
+</body>
+
+</html>
